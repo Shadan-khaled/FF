@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PawHealth - رؤوف</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; width: 100%; }
+
+    /* Root containers */
+    .Pawhealth, .frame----pawhealth {
+      width: 100% !important; max-width: 100vw !important;
+      height: auto !important; min-height: 100vh;
+      display: flex !important; flex-direction: column !important; overflow-x: hidden;
+    }
+    [style*='width: 1440px'] { width: 100% !important; max-width: 100% !important; }
+
+    /* Header sticky */
+    [data-layer='Header - TopAppBar'], .header---topappbar, .header---topappbar_01, .header---topappbar_02 {
+      position: sticky !important; top: 0 !important; left: auto !important;
+      width: 100% !important; z-index: 999;
+    }
+
+    /* Main content: normal flow */
+    [data-layer='Main'], [data-layer='Main Content'],
+    [data-layer='Main Content: OTP Verification Canvas'],
+    .main, .main-content-otp-verification-canvas {
+      position: relative !important; top: auto !important; left: auto !important;
+      width: 100% !important; height: auto !important; flex: 1 1 auto !important;
+    }
+
+    /* Footer: normal flow */
+    [data-layer='Footer'], [data-layer='Footer Shell'], .footer, .footer_01 {
+      position: relative !important; top: auto !important; left: auto !important;
+      width: 100% !important; height: auto !important;
+    }
+
+    /* Remove large fixed heights */
+    [style*='height: 834px'], [style*='height: 739.59px'], [style*='height: 702.17px'],
+    [style*='height: 893px'], [style*='min-height: 2284px'] {
+      height: auto !important; min-height: unset !important;
+    }
+
+    /* Fluid inner containers */
+    [style*='max-width: 1280px'] { max-width: 100% !important; width: 100% !important; }
+
+    /* Fix absolute-positioned lock icon */
+    .container_10 { left: auto !important; right: 16px !important; }
+    [style*='left: 597px'] { left: auto !important; right: 16px !important; }
+
+    /* Fix absolute text in paragraph footer */
+    [style*='left: 286.33px'], [style*='left: 185px'][style*='top: 23'] {
+      position: relative !important; left: auto !important; top: auto !important; width: auto !important;
+    }
+    [style*='height: 49.59px'][style*='position: relative'] {
+      display: flex !important; flex-direction: row-reverse !important;
+      justify-content: center !important; align-items: center !important;
+      gap: 4px !important; height: auto !important;
+    }
+
+    /* TABLET */
+    @media (max-width: 1024px) {
+      [style*='padding-left: 128px'] { padding-left: 24px !important; }
+      [style*='padding-left: 640px'] { padding-left: 24px !important; }
+      [style*='padding-right: 640px'] { padding-right: 24px !important; }
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      [style*='font-size: 48px'] { font-size: 28px !important; line-height: 1.4 !important; }
+      [style*='font-size: 32px'] { font-size: 22px !important; line-height: 1.3 !important; }
+      [style*='font-size: 24px'] { font-size: 18px !important; }
+      [style*='padding-left: 40px'][style*='padding-right: 40px'] { padding-left: 16px !important; padding-right: 16px !important; }
+      [style*='padding-left: 48px'][style*='padding-right: 48px'] { padding-left: 16px !important; padding-right: 16px !important; }
+      [style*='padding-left: 128px'] { padding-left: 16px !important; }
+      [style*='padding-left: 640px'] { padding-left: 16px !important; }
+      [style*='padding-right: 640px'] { padding-right: 16px !important; }
+      [style*='width: 540px'] { width: 100% !important; max-width: 100% !important; flex-wrap: wrap !important; }
+      [style*='width: 500px'], [style*='max-width: 500px'] { width: 100% !important; max-width: 100% !important; padding-left: 0 !important; padding-right: 0 !important; }
+      [style*='width: 480px'], [style*='max-width: 480px'] { width: 100% !important; max-width: 100% !important; }
+      [style*='width: 448px'], [style*='max-width: 448px'] { width: 100% !important; max-width: 100% !important; }
+      [style*='height: 202.39px'] { width: 100% !important; max-width: 280px !important; height: auto !important; min-height: 160px; }
+      [style*='padding-left: 200.25px'] { padding-left: 0 !important; }
+      [style*='padding-left: 52.11px'] { width: 100% !important; padding-left: 16px !important; padding-right: 16px !important; }
+      [style*='width: 398px'] { width: 100% !important; }
+      .input, .input_01, .input_02, .input_03 { width: 56px !important; height: 64px !important; padding: 8px !important; }
+      .button { padding-left: 24px !important; padding-right: 24px !important; }
+      .button_01 { padding-left: 24px !important; padding-right: 24px !important; }
+    }
+
+    /* SMALL MOBILE */
+    @media (max-width: 480px) {
+      [style*='font-size: 48px'] { font-size: 24px !important; }
+      [style*='font-size: 32px'] { font-size: 20px !important; }
+      .otp-input-group { gap: 8px !important; }
+      .input, .input_01, .input_02, .input_03 { width: 48px !important; height: 56px !important; }
+    }
+
+    /* Fix flex order: header first, main second, footer last */
+    [data-layer='Header - TopAppBar'],
+    .header---topappbar { order: -2 !important; }
+    [data-layer='Main'], [data-layer='Main Content'],
+    [data-layer='Main Content: OTP Verification Canvas'],
+    .main, .main-content-otp-verification-canvas { order: 0 !important; }
+    [data-layer='Footer'], [data-layer='Footer Shell'],
+    .footer, .footer_01 { order: 1 !important; }
+
+    /* Hide duplicate Figma-export headers */
+    .header---topappbar_01, .header---topappbar_02 { display: none !important; }
+    [data-layer='Header - TopAppBar'] ~ [data-layer='Header - TopAppBar'] { display: none !important; }
+  </style>
+</head>
+<body><div data-layer="إنشاء حساب طبيب - PawHealth" class="frame----pawhealth">
+  <div data-layer="Main" class="main">
+    <div data-layer="Container" class="container">
+      <div data-layer="Right Side: Sign-up Form" class="right-side-sign-up-form">
+        <div data-layer="Container" class="container_01">
+          <div data-layer="Heading 3" class="heading-3">
+            <div data-layer="إنشاء حساب طبيب جديد" class="text--"><span class="fspan">إنشاء حساب طبيب جديد</span></div>
+          </div>
+          <div data-layer="Container" class="container_02">
+            <div data-layer="أكمل بياناتك المهنية للانضمام إلى فريق خبراء رؤوف" class="text--_01"><span class="fspan_01">أكمل بياناتك المهنية للانضمام إلى فريق خبراء رؤوف</span></div>
+          </div>
+        </div>
+        <div data-layer="Form" class="form">
+          <div data-layer="Container" class="container_03">
+            <div data-layer="Full Name" class="full-name">
+              <div data-layer="Label" class="label">
+                <div data-layer="الاسم بالكامل" class="text--_02"><span class="fspan_02">الاسم بالكامل</span></div>
+              </div>
+              <div data-layer="Input" class="input">
+                <div data-layer="Container" class="container_04">
+                  <div data-layer="Text" class="text"><span class="text_span">د. أحمد محمد</span></div>
+                </div>
+              </div>
+            </div>
+            <div data-layer="Specialty" class="specialty">
+              <div data-layer="Label" class="label_01">
+                <div data-layer="التخصص الطبي" class="text--_03"><span class="fspan_03">التخصص الطبي</span></div>
+              </div>
+              <div data-layer="Options" class="options">
+                <div data-layer="Container" class="container_05">
+                  <div data-layer="طب وجراحة الحيوانات الأليفة" class="text--_04"><span class="fspan_04">طب وجراحة الحيوانات الأليفة</span></div>
+                </div>
+              </div>
+            </div>
+            <div data-layer="License Number" class="license-number">
+              <div data-layer="Label" class="label_02">
+                <div data-layer="رقم الترخيص الطبي" class="text--_05"><span class="fspan_05">رقم الترخيص الطبي</span></div>
+              </div>
+              <div data-layer="Input" class="input_01">
+                <div data-layer="Container" class="container_06">
+                  <div data-layer="12345-ABC" class="text-12345-abc"><span class="f2345-abc_span">12345-ABC</span></div>
+                </div>
+              </div>
+            </div>
+            <div data-layer="Email/Phone" class="emailphone">
+              <div data-layer="Label" class="label_03">
+                <div data-layer="البريد الإلكتروني أو الهاتف" class="text--_06"><span class="fspan_06">البريد الإلكتروني أو الهاتف</span></div>
+              </div>
+              <div data-layer="Input" class="input_02">
+                <div data-layer="Container" class="container_07">
+                  <div data-layer="example@clinic.com" class="examplecliniccom"><span class="examplecliniccom_span">example@clinic.com</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div data-layer="Password" class="password">
+            <div data-layer="Label" class="label_04">
+              <div data-layer="Text" class="text_01"><span class="text_01_span">كلمة المرور</span></div>
+            </div>
+          </div>
+          <div data-layer="Container" class="container_08">
+            <div data-layer="Input" class="input_03">
+              <div data-layer="Container" class="container_09">
+                <div data-layer="••••••••" class="text-"><span class="fspan_07">••••••••</span></div>
+              </div>
+            </div>
+            <div data-svg-wrapper data-layer="Container" class="container_10">
+              <svg width="16" height="24" viewBox="0 0 16 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 21C1.45 21 0.979167 20.8042 0.5875 20.4125C0.195833 20.0208 0 19.55 0 19V9C0 8.45 0.195833 7.97917 0.5875 7.5875C0.979167 7.19583 1.45 7 2 7H3V5C3 3.61667 3.4875 2.4375 4.4625 1.4625C5.4375 0.4875 6.61667 0 8 0C9.38333 0 10.5625 0.4875 11.5375 1.4625C12.5125 2.4375 13 3.61667 13 5V7H14C14.55 7 15.0208 7.19583 15.4125 7.5875C15.8042 7.97917 16 8.45 16 9V19C16 19.55 15.8042 20.0208 15.4125 20.4125C15.0208 20.8042 14.55 21 14 21H2ZM2 19H14V9H2V19ZM8 16C8.55 16 9.02083 15.8042 9.4125 15.4125C9.80417 15.0208 10 14.55 10 14C10 13.45 9.80417 12.9792 9.4125 12.5875C9.02083 12.1958 8.55 12 8 12C7.45 12 6.97917 12.1958 6.5875 12.5875C6.19583 12.9792 6 13.45 6 14C6 14.55 6.19583 15.0208 6.5875 15.4125C6.97917 15.8042 7.45 16 8 16ZM5 7H11V5C11 4.16667 10.7083 3.45833 10.125 2.875C9.54167 2.29167 8.83333 2 8 2C7.16667 2 6.45833 2.29167 5.875 2.875C5.29167 3.45833 5 4.16667 5 5V7ZM2 19V9V19Z" fill="#867467"/>
+              </svg>
+            </div>
+          </div>
+          <div data-layer="Terms" class="terms">
+            <div data-layer="Paragraph" class="paragraph">
+              <div data-layer="الخاصة بـ رؤوف" class="text--_07"><span class="fspan_08"> الخاصة بـ رؤوف</span></div>
+              <div data-layer="سياسة الخصوصية" class="text--_08"><span class="fspan_09">سياسة الخصوصية</span></div>
+              <div data-layer="و" class="text-_01"><span class="fspan_10"> و </span></div>
+              <div data-layer="الشروط والأحكام" class="text--_09"><span class="fspan_11">الشروط والأحكام</span></div>
+              <div data-layer="أوافق على" class="text--_10"><span class="fspan_12">أوافق على </span></div>
+            </div>
+            <div data-svg-wrapper data-layer="Input:margin">
+              <svg width="20" height="24" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0.5" y="4.5" width="19" height="19" rx="3.5" fill="white" stroke="#D8C2B3"/>
+              </svg>
+            </div>
+          </div>
+          <div data-layer="Button - Submit" class="button---submit">
+            <div data-layer="إنشاء الحساب" class="text--_11"><span class="fspan_13">إنشاء الحساب</span></div>
+          </div>
+          <div data-layer="Paragraph" class="paragraph_01">
+            <div data-layer="لديك حساب بالفعل؟" class="text--_12"><span class="fspan_14">لديك حساب بالفعل؟ </span></div>
+            <div data-layer="تسجيل الدخول" class="text--_13"><span class="fspan_15">تسجيل الدخول</span></div>
+          </div>
+        </div>
+        <div data-layer="image clip" class="image-clip">
+          <div data-svg-wrapper data-layer="image" class="image">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7.19995 9.6001L12 14.4001L16.8 9.6001" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div data-layer="Footer" class="footer"></div>
+  <div data-layer="Footer" class="footer_01"></div>
+  <div data-layer="Header - TopAppBar" class="header---topappbar">
+    <div data-layer="Container" class="container_11">
+      <div data-layer="Container" class="container_12"></div>
+    </div>
+  </div>
+  <div data-layer="Header - TopAppBar" class="header---topappbar_01">
+    <div data-layer="Container" class="container_13">
+      <div data-layer="Container" class="container_14"></div>
+    </div>
+  </div>
+  <div data-layer="Header - TopAppBar" class="header---topappbar_02">
+    <div data-layer="Container" class="container_15">
+      <div data-layer="Container" class="container_16"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+.fspan {
+  color: #1F1B17;
+  font-size: 32px;
+  font-family: Inter;
+  font-weight: 400;
+  line-height: 41.60px;
+  word-wrap: break-word;
+}
+
+.text-- {
+  text-align: right;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.fspan_01 {
+  color: #534439;
+  font-size: 16px;
+  font-family: Inter;
+  font-weight: 400;
+  line-height: 25.60px;
+  word-wrap: break-word;
+}
+
+.text--_01 {
+  text-align: right;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.fspan_02 {
+  color: #1F1B17;
+  font-size: 14px;
+  font-family: Inter;
+  font-weight: 400;
+  line-height: 19.60px;
+  letter-spacing: 0.28px;
+  word-wrap: break-word;
+}
+
+.text--_02 {
+  text-align: right;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.text_span {
+  color: #6B7280;
+  font-size: 16px;
+  font-family: FreeSerif;
+  font-weight: 400;
+  word-wrap: break-word;
+}
+
+.text {
+  text-align: right;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.fspan_03 {
+  color: #1F1B17;
+  font-size: 14px;
+  font-family: Inter;
+  font-weight: 400;
+  line-height: 19.60px;
+  letter-spacing: 0.28px;
+  word-wrap: break-word;
+}
+
+.text--_03 {
+  text-align: right;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.fspan_04 {
+  color: #1F1B17;
+  font-size: 16px;
+  font-family: Inter;
+  font-weight: 400;
+  line-height: 25.60px;
+  word-wrap: break-word;
+}
+
+.text--_04 {
+  text-align: right;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.fspan_05 {
+  color: #1F1B17;
+  font-size: 14px;
+  font-family: Inter;
+  font-weight: 400;
+  line-height: 19.60px;
+  letter-spacing: 0.28px;
+  word-wrap: break-word;
+}
+
+.text--_05 {
+  text-align: right;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.f2345-abc_span {
+  color: #6B7280;
+  font-size: 16px;
+  font-family: Manrope;
+  font-weight: 400;
+  word-wrap: break-word;
+}
+
+.text-12345-abc {
+  align-self: stretch;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.fspan_06 {
+  color: #1F1B17;
+  font-size: 14px;
+  font-family: Inter;
+  font-weight: 400;
+  line-height: 19.60px;
+  letter-spacing: 0.28px;
+  word-wrap: break-word;
+}
+
+.text--_06 {
+  text-align: right;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.examplecliniccom_span {
+  color: #6B7280;
+  font-size: 16px;
+  font-family: Manrope;
+  font-weight: 400;
+  word-wrap: break-word;
+}
+
+.examplecliniccom {
+  align-self: stretch;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.text_01_span {
+  color: #1F1B17;
+  font-size: 14px;
+  font-family: FreeSerif;
+  font-weight: 500;
+  line-height: 19.60px;
+  letter-spacing: 0.28px;
+  word-wrap: break-word;
+}
+
+.text_01 {
+  text-align: right;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.fspan_07 {
+  color: #6B7280;
+  font-size: 16px;
+  font-family: Manrope;
+  font-weight: 400;
+  word-wrap: break-word;
+}
+
+.text- {
+  align-self: stretch;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.fspan_08 {
+  color: #534439;
+  font-size: 16px;
+  font-family: Manrope;
+  font-weight: 400;
+  line-height: 25.60px;
+  word-wrap: break-word;
+}
+
+.text--_07 {
+  width: 103px;
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.fspan_09 {
+  color: #8E4E08;
+  font-size: 16px;
+  font-family: Inter;
+  font-weight: 400;
+  line-height: 25.60px;
+  word-wrap: break-word;
+}
+
+.text--_08 {
+  text-align: right;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.fspan_10 {
+  color: #534439;
+  font-size: 16px;
+  font-family: Inter;
+  font-weight: 400;
+  line-height: 25.60px;
+  word-wrap: break-word;
+}
+
+.text-_01 {
+  text-align: right;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.fspan_11 {
+  color: #8E4E08;
+  font-size: 16px;
+  font-family: Inter;
+  font-weight: 400;
+  line-height: 25.60px;
+  word-wrap: break-word;
+}
+
+.text--_09 {
+  text-align: right;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.fspan_12 {
+  color: #534439;
+  font-size: 16px;
+  font-family: Inter;
+  font-weight: 400;
+  line-height: 25.60px;
+  word-wrap: break-word;
+}
+
+.text--_10 {
+  text-align: right;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.fspan_13 {
+  color: white;
+  font-size: 24px;
+  font-family: Inter;
+  font-weight: 400;
+  line-height: 33.60px;
+  word-wrap: break-word;
+}
+
+.text--_11 {
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.fspan_14 {
+  color: #534439;
+  font-size: 16px;
+  font-family: Inter;
+  font-weight: 400;
+  line-height: 25.60px;
+  word-wrap: break-word;
+}
+
+.text--_12 {
+  left: 286.33px;
+  top: 23px;
+  position: absolute;
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.fspan_15 {
+  color: #8E4E08;
+  font-size: 16px;
+  font-family: Inter;
+  font-weight: 400;
+  line-height: 25.60px;
+  word-wrap: break-word;
+}
+
+.text--_13 {
+  width: 257px;
+  left: 185px;
+  top: 23.02px;
+  position: absolute;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.footer {
+  width: 1440px;
+  height: 164.60px;
+  padding-top: 48px;
+  padding-bottom: 48px;
+  left: 0px;
+  top: 1065.94px;
+  position: absolute;
+  background: #F1E6DF;
+  border-top: 1px #D8C2B3 solid;
+}
+
+.footer_01 {
+  width: 1440px;
+  height: 164.60px;
+  padding-top: 48px;
+  padding-bottom: 48px;
+  left: 0px;
+  top: 1065.94px;
+  position: absolute;
+  background: #F1E6DF;
+  border-top: 1px #D8C2B3 solid;
+}
+
+.heading-3 {
+  align-self: stretch;
+  padding-bottom: 0.59px;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-end;
+  display: flex;
+}
+
+.container_02 {
+  align-self: stretch;
+  padding-bottom: 0.59px;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-end;
+  display: flex;
+}
+
+.label {
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-end;
+  display: flex;
+}
+
+.container_04 {
+  align-self: stretch;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-end;
+  display: flex;
+}
+
+.label_01 {
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-end;
+  display: flex;
+}
+
+.container_05 {
+  width: 270px;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  display: flex;
+}
+
+.label_02 {
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-end;
+  display: flex;
+}
+
+.container_06 {
+  align-self: stretch;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: flex;
+}
+
+.label_03 {
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-end;
+  display: flex;
+}
+
+.container_07 {
+  align-self: stretch;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: flex;
+}
+
+.label_04 {
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-end;
+  display: flex;
+}
+
+.container_09 {
+  flex: 1 1 0;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: inline-flex;
+}
+
+.paragraph {
+  width: 386px;
+  padding-bottom: 0.59px;
+  justify-content: flex-end;
+  align-items: flex-start;
+  display: flex;
+}
+
+.button---submit {
+  align-self: stretch;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  background: #E6954E;
+  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  justify-content: center;
+  align-items: center;
+  display: inline-flex;
+}
+
+.paragraph_01 {
+  align-self: stretch;
+  height: 49.59px;
+  position: relative;
+}
+
+.container_01 {
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 7.01px;
+  display: flex;
+}
+
+.input {
+  align-self: stretch;
+  height: 48px;
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  background: #FFF9F2;
+  overflow: hidden;
+  border-radius: 8px;
+  outline: 1px #D8C2B3 solid;
+  outline-offset: -1px;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: flex;
+}
+
+.options {
+  align-self: stretch;
+  height: 48px;
+  padding-top: 12px;
+  padding-bottom: 8.41px;
+  padding-left: 16px;
+  padding-right: 16px;
+  background: #FFF9F2;
+  border-radius: 8px;
+  outline: 1px #D8C2B3 solid;
+  outline-offset: -1px;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  display: flex;
+}
+
+.input_01 {
+  align-self: stretch;
+  height: 48px;
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  background: #FFF9F2;
+  overflow: hidden;
+  border-radius: 8px;
+  outline: 1px #D8C2B3 solid;
+  outline-offset: -1px;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: flex;
+}
+
+.input_02 {
+  align-self: stretch;
+  height: 48px;
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  background: #FFF9F2;
+  overflow: hidden;
+  border-radius: 8px;
+  outline: 1px #D8C2B3 solid;
+  outline-offset: -1px;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: flex;
+}
+
+.password {
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 8.01px;
+  display: flex;
+}
+
+.input_03 {
+  align-self: stretch;
+  height: 48px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  padding-left: 16px;
+  padding-right: 48px;
+  background: #FFF9F2;
+  overflow: hidden;
+  border-radius: 8px;
+  outline: 1px #D8C2B3 solid;
+  outline-offset: -1px;
+  justify-content: center;
+  align-items: flex-start;
+  display: inline-flex;
+}
+
+.full-name {
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 8.01px;
+  display: inline-flex;
+}
+
+.specialty {
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 8.01px;
+  display: inline-flex;
+}
+
+.license-number {
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 8px;
+  display: inline-flex;
+}
+
+.emailphone {
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 8px;
+  display: inline-flex;
+}
+
+.container_03 {
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: inline-flex;
+}
+
+.container_10 {
+  left: 597px;
+  top: 12px;
+  position: absolute;
+}
+
+.container_08 {
+  align-self: stretch;
+  position: relative;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: flex;
+}
+
+.terms {
+  align-self: stretch;
+  padding-top: 7px;
+  padding-bottom: 8px;
+  padding-left: 200.25px;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 12px;
+  display: inline-flex;
+}
+
+.form {
+  align-self: stretch;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 24px;
+  display: flex;
+}
+
+.image {
+  position: relative;
+}
+
+.image-clip {
+  width: 302px;
+  height: 48px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  padding-left: 260px;
+  padding-right: 9px;
+  left: 45px;
+  top: 197px;
+  position: absolute;
+  overflow: hidden;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  display: flex;
+}
+
+.right-side-sign-up-form {
+  align-self: stretch;
+  padding-top: 47px;
+  padding-bottom: 63.99px;
+  padding-left: 48px;
+  padding-right: 48px;
+  position: relative;
+  background: white;
+  box-shadow: 0px 4px 20px rgba(131, 83, 40, 0.05);
+  border-radius: 12px;
+  outline: 1px #EBE1DA solid;
+  outline-offset: -1px;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 40px;
+  display: inline-flex;
+}
+
+.container {
+  flex: 1 1 0;
+  height: 834px;
+  max-width: 1280px;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: inline-flex;
+}
+
+.main {
+  width: 1440px;
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-top: 80px;
+  padding-bottom: 80px;
+  left: 0px;
+  top: 74px;
+  position: absolute;
+  justify-content: center;
+  align-items: flex-start;
+  display: inline-flex;
+}
+
+.container_12 {
+  width: 32px;
+  height: 42px;
+}
+
+.container_11 {
+  width: 100%;
+  max-width: 1280px;
+  padding-left: 40px;
+  padding-right: 40px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  justify-content: space-between;
+  align-items: center;
+  display: inline-flex;
+}
+
+.header---topappbar {
+  width: 1440px;
+  left: 0px;
+  top: 0px;
+  position: absolute;
+  background: white;
+  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.05);
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: inline-flex;
+}
+
+.container_14 {
+  width: 32px;
+  height: 42px;
+}
+
+.container_13 {
+  width: 100%;
+  max-width: 1280px;
+  padding-left: 40px;
+  padding-right: 40px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  justify-content: space-between;
+  align-items: center;
+  display: inline-flex;
+}
+
+.header---topappbar_01 {
+  width: 1440px;
+  left: 0px;
+  top: 0px;
+  position: absolute;
+  background: white;
+  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.05);
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: inline-flex;
+}
+
+.container_16 {
+  width: 32px;
+  height: 42px;
+}
+
+.container_15 {
+  width: 100%;
+  max-width: 1280px;
+  padding-left: 40px;
+  padding-right: 40px;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  justify-content: space-between;
+  align-items: center;
+  display: inline-flex;
+}
+
+.header---topappbar_02 {
+  width: 1440px;
+  left: 0px;
+  top: 0px;
+  position: absolute;
+  background: white;
+  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.05);
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: inline-flex;
+}
+
+.frame----pawhealth {
+  width: 1440px;
+  height: 1238px;
+  position: relative;
+  background: linear-gradient(0deg, #FFF8F4 0%, #FFF8F4 100%), white;
+}
+</style></body></html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PawHealth - رؤوف</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; width: 100%; }
+
+    /* Root containers */
+    .Pawhealth, .frame----pawhealth {
+      width: 100% !important; max-width: 100vw !important;
+      height: auto !important; min-height: 100vh;
+      display: flex !important; flex-direction: column !important; overflow-x: hidden;
+    }
+    [style*='width: 1440px'] { width: 100% !important; max-width: 100% !important; }
+
+    /* Header sticky */
+    [data-layer='Header - TopAppBar'], .header---topappbar, .header---topappbar_01, .header---topappbar_02 {
+      position: sticky !important; top: 0 !important; left: auto !important;
+      width: 100% !important; z-index: 999;
+    }
+
+    /* Main content: normal flow */
+    [data-layer='Main'], [data-layer='Main Content'],
+    [data-layer='Main Content: OTP Verification Canvas'],
+    .main, .main-content-otp-verification-canvas {
+      position: relative !important; top: auto !important; left: auto !important;
+      width: 100% !important; height: auto !important; flex: 1 1 auto !important;
+    }
+
+    /* Footer: normal flow */
+    [data-layer='Footer'], [data-layer='Footer Shell'], .footer, .footer_01 {
+      position: relative !important; top: auto !important; left: auto !important;
+      width: 100% !important; height: auto !important;
+    }
+
+    /* Remove large fixed heights */
+    [style*='height: 834px'], [style*='height: 739.59px'], [style*='height: 702.17px'],
+    [style*='height: 893px'], [style*='min-height: 2284px'] {
+      height: auto !important; min-height: unset !important;
+    }
+
+    /* Fluid inner containers */
+    [style*='max-width: 1280px'] { max-width: 100% !important; width: 100% !important; }
+
+    /* Fix absolute-positioned lock icon */
+    .container_10 { left: auto !important; right: 16px !important; }
+    [style*='left: 597px'] { left: auto !important; right: 16px !important; }
+
+    /* Fix absolute text in paragraph footer */
+    [style*='left: 286.33px'], [style*='left: 185px'][style*='top: 23'] {
+      position: relative !important; left: auto !important; top: auto !important; width: auto !important;
+    }
+    [style*='height: 49.59px'][style*='position: relative'] {
+      display: flex !important; flex-direction: row-reverse !important;
+      justify-content: center !important; align-items: center !important;
+      gap: 4px !important; height: auto !important;
+    }
+
+    /* TABLET */
+    @media (max-width: 1024px) {
+      [style*='padding-left: 128px'] { padding-left: 24px !important; }
+      [style*='padding-left: 640px'] { padding-left: 24px !important; }
+      [style*='padding-right: 640px'] { padding-right: 24px !important; }
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      [style*='font-size: 48px'] { font-size: 28px !important; line-height: 1.4 !important; }
+      [style*='font-size: 32px'] { font-size: 22px !important; line-height: 1.3 !important; }
+      [style*='font-size: 24px'] { font-size: 18px !important; }
+      [style*='padding-left: 40px'][style*='padding-right: 40px'] { padding-left: 16px !important; padding-right: 16px !important; }
+      [style*='padding-left: 48px'][style*='padding-right: 48px'] { padding-left: 16px !important; padding-right: 16px !important; }
+      [style*='padding-left: 128px'] { padding-left: 16px !important; }
+      [style*='padding-left: 640px'] { padding-left: 16px !important; }
+      [style*='padding-right: 640px'] { padding-right: 16px !important; }
+      [style*='width: 540px'] { width: 100% !important; max-width: 100% !important; flex-wrap: wrap !important; }
+      [style*='width: 500px'], [style*='max-width: 500px'] { width: 100% !important; max-width: 100% !important; padding-left: 0 !important; padding-right: 0 !important; }
+      [style*='width: 480px'], [style*='max-width: 480px'] { width: 100% !important; max-width: 100% !important; }
+      [style*='width: 448px'], [style*='max-width: 448px'] { width: 100% !important; max-width: 100% !important; }
+      [style*='height: 202.39px'] { width: 100% !important; max-width: 280px !important; height: auto !important; min-height: 160px; }
+      [style*='padding-left: 200.25px'] { padding-left: 0 !important; }
+      [style*='padding-left: 52.11px'] { width: 100% !important; padding-left: 16px !important; padding-right: 16px !important; }
+      [style*='width: 398px'] { width: 100% !important; }
+      .input, .input_01, .input_02, .input_03 { width: 56px !important; height: 64px !important; padding: 8px !important; }
+      .button { padding-left: 24px !important; padding-right: 24px !important; }
+      .button_01 { padding-left: 24px !important; padding-right: 24px !important; }
+    }
+
+    /* SMALL MOBILE */
+    @media (max-width: 480px) {
+      [style*='font-size: 48px'] { font-size: 24px !important; }
+      [style*='font-size: 32px'] { font-size: 20px !important; }
+      .otp-input-group { gap: 8px !important; }
+      .input, .input_01, .input_02, .input_03 { width: 48px !important; height: 56px !important; }
+    }
+
+    /* Fix flex order: header first, main second, footer last */
+    [data-layer='Header - TopAppBar'],
+    .header---topappbar { order: -2 !important; }
+    [data-layer='Main'], [data-layer='Main Content'],
+    [data-layer='Main Content: OTP Verification Canvas'],
+    .main, .main-content-otp-verification-canvas { order: 0 !important; }
+    [data-layer='Footer'], [data-layer='Footer Shell'],
+    .footer, .footer_01 { order: 1 !important; }
+
+    /* Hide duplicate Figma-export headers */
+    .header---topappbar_01, .header---topappbar_02 { display: none !important; }
+    [data-layer='Header - TopAppBar'] ~ [data-layer='Header - TopAppBar'] { display: none !important; }
+  </style>
+</head>
+<body><div data-layer="إنشاء حساب طبيب - PawHealth" class="Pawhealth" style="width: 1440px; height: 1238px; position: relative; background: linear-gradient(0deg, #FFF8F4 0%, #FFF8F4 100%), white">
+  <div data-layer="Main" class="Main" style="width: 1440px; padding-left: 16px; padding-right: 16px; padding-top: 80px; padding-bottom: 80px; left: 0px; top: 74px; position: absolute; justify-content: center; align-items: flex-start; display: inline-flex">
+    <div data-layer="Container" class="Container" style="flex: 1 1 0; height: 834px; max-width: 1280px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
+      <div data-layer="Right Side: Sign-up Form" class="RightSideSignUpForm" style="align-self: stretch; padding-top: 47px; padding-bottom: 63.99px; padding-left: 48px; padding-right: 48px; position: relative; background: white; box-shadow: 0px 4px 20px rgba(131, 83, 40, 0.05); border-radius: 12px; outline: 1px #EBE1DA solid; outline-offset: -1px; flex-direction: column; justify-content: flex-end; align-items: center; gap: 40px; display: inline-flex">
+        <div data-layer="Container" class="Container" style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 7.01px; display: flex">
+          <div data-layer="Heading 3" class="Heading3" style="align-self: stretch; padding-bottom: 0.59px; flex-direction: column; justify-content: flex-start; align-items: flex-end; display: flex">
+            <div data-layer="إنشاء حساب طبيب جديد" style="text-align: right; justify-content: center; display: flex; flex-direction: column; color: #1F1B17; font-size: 32px; font-family: Inter; font-weight: 400; line-height: 41.60px; word-wrap: break-word">إنشاء حساب طبيب جديد</div>
+          </div>
+          <div data-layer="Container" class="Container" style="align-self: stretch; padding-bottom: 0.59px; flex-direction: column; justify-content: flex-start; align-items: flex-end; display: flex">
+            <div data-layer="أكمل بياناتك المهنية للانضمام إلى فريق خبراء رؤوف" style="text-align: right; justify-content: center; display: flex; flex-direction: column; color: #534439; font-size: 16px; font-family: Inter; font-weight: 400; line-height: 25.60px; word-wrap: break-word">أكمل بياناتك المهنية للانضمام إلى فريق خبراء رؤوف</div>
+          </div>
+        </div>
+        <div data-layer="Form" class="Form" style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex">
+          <div data-layer="Container" class="Container" style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
+            <div data-layer="Full Name" class="FullName" style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8.01px; display: inline-flex">
+              <div data-layer="Label" class="Label" style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-end; display: flex">
+                <div data-layer="الاسم بالكامل" style="text-align: right; justify-content: center; display: flex; flex-direction: column; color: #1F1B17; font-size: 14px; font-family: Inter; font-weight: 400; line-height: 19.60px; letter-spacing: 0.28px; word-wrap: break-word">الاسم بالكامل</div>
+              </div>
+              <div data-layer="Input" class="Input" style="align-self: stretch; height: 48px; padding-left: 16px; padding-right: 16px; padding-top: 12px; padding-bottom: 12px; background: #FFF9F2; overflow: hidden; border-radius: 8px; outline: 1px #D8C2B3 solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
+                <div data-layer="Container" class="Container" style="align-self: stretch; overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: flex-end; display: flex">
+                  <div data-layer="Text" class="Text" style="text-align: right; justify-content: center; display: flex; flex-direction: column; color: #6B7280; font-size: 16px; font-family: FreeSerif; font-weight: 400; word-wrap: break-word">د. أحمد محمد</div>
+                </div>
+              </div>
+            </div>
+            <div data-layer="Specialty" class="Specialty" style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8.01px; display: inline-flex">
+              <div data-layer="Label" class="Label" style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-end; display: flex">
+                <div data-layer="التخصص الطبي" style="text-align: right; justify-content: center; display: flex; flex-direction: column; color: #1F1B17; font-size: 14px; font-family: Inter; font-weight: 400; line-height: 19.60px; letter-spacing: 0.28px; word-wrap: break-word">التخصص الطبي</div>
+              </div>
+              <div data-layer="Options" class="Options" style="align-self: stretch; height: 48px; padding-top: 12px; padding-bottom: 8.41px; padding-left: 16px; padding-right: 16px; background: #FFF9F2; border-radius: 8px; outline: 1px #D8C2B3 solid; outline-offset: -1px; flex-direction: column; justify-content: center; align-items: flex-start; display: flex">
+                <div data-layer="Container" class="Container" style="width: 270px; overflow: hidden; flex-direction: column; justify-content: center; align-items: center; gap: 10px; display: flex">
+                  <div data-layer="طب وجراحة الحيوانات الأليفة" style="text-align: right; justify-content: center; display: flex; flex-direction: column; color: #1F1B17; font-size: 16px; font-family: Inter; font-weight: 400; line-height: 25.60px; word-wrap: break-word">طب وجراحة الحيوانات الأليفة</div>
+                </div>
+              </div>
+            </div>
+            <div data-layer="License Number" class="LicenseNumber" style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: inline-flex">
+              <div data-layer="Label" class="Label" style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-end; display: flex">
+                <div data-layer="رقم الترخيص الطبي" style="text-align: right; justify-content: center; display: flex; flex-direction: column; color: #1F1B17; font-size: 14px; font-family: Inter; font-weight: 400; line-height: 19.60px; letter-spacing: 0.28px; word-wrap: break-word">رقم الترخيص الطبي</div>
+              </div>
+              <div data-layer="Input" class="Input" style="align-self: stretch; height: 48px; padding-left: 16px; padding-right: 16px; padding-top: 12px; padding-bottom: 12px; background: #FFF9F2; overflow: hidden; border-radius: 8px; outline: 1px #D8C2B3 solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
+                <div data-layer="Container" class="Container" style="align-self: stretch; overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
+                  <div data-layer="12345-ABC" class="Abc" style="align-self: stretch; justify-content: center; display: flex; flex-direction: column; color: #6B7280; font-size: 16px; font-family: Manrope; font-weight: 400; word-wrap: break-word">12345-ABC</div>
+                </div>
+              </div>
+            </div>
+            <div data-layer="Email/Phone" class="EmailPhone" style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8px; display: inline-flex">
+              <div data-layer="Label" class="Label" style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-end; display: flex">
+                <div data-layer="البريد الإلكتروني أو الهاتف" style="text-align: right; justify-content: center; display: flex; flex-direction: column; color: #1F1B17; font-size: 14px; font-family: Inter; font-weight: 400; line-height: 19.60px; letter-spacing: 0.28px; word-wrap: break-word">البريد الإلكتروني أو الهاتف</div>
+              </div>
+              <div data-layer="Input" class="Input" style="align-self: stretch; height: 48px; padding-left: 16px; padding-right: 16px; padding-top: 12px; padding-bottom: 12px; background: #FFF9F2; overflow: hidden; border-radius: 8px; outline: 1px #D8C2B3 solid; outline-offset: -1px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
+                <div data-layer="Container" class="Container" style="align-self: stretch; overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
+                  <div data-layer="example@clinic.com" class="ExampleClinicCom" style="align-self: stretch; justify-content: center; display: flex; flex-direction: column; color: #6B7280; font-size: 16px; font-family: Manrope; font-weight: 400; word-wrap: break-word">example@clinic.com</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div data-layer="Password" class="Password" style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 8.01px; display: flex">
+            <div data-layer="Label" class="Label" style="align-self: stretch; flex-direction: column; justify-content: flex-start; align-items: flex-end; display: flex">
+              <div data-layer="Text" class="Text" style="text-align: right; justify-content: center; display: flex; flex-direction: column; color: #1F1B17; font-size: 14px; font-family: FreeSerif; font-weight: 500; line-height: 19.60px; letter-spacing: 0.28px; word-wrap: break-word">كلمة المرور</div>
+            </div>
+          </div>
+          <div data-layer="Container" class="Container" style="align-self: stretch; position: relative; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
+            <div data-layer="Input" class="Input" style="align-self: stretch; height: 48px; padding-top: 12px; padding-bottom: 12px; padding-left: 16px; padding-right: 48px; background: #FFF9F2; overflow: hidden; border-radius: 8px; outline: 1px #D8C2B3 solid; outline-offset: -1px; justify-content: center; align-items: flex-start; display: inline-flex">
+              <div data-layer="Container" class="Container" style="flex: 1 1 0; overflow: hidden; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
+                <div data-layer="••••••••" style="align-self: stretch; justify-content: center; display: flex; flex-direction: column; color: #6B7280; font-size: 16px; font-family: Manrope; font-weight: 400; word-wrap: break-word">••••••••</div>
+              </div>
+            </div>
+            <div data-svg-wrapper data-layer="Container" class="Container" style="left: 597px; top: 12px; position: absolute">
+              <svg width="16" height="24" viewBox="0 0 16 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 21C1.45 21 0.979167 20.8042 0.5875 20.4125C0.195833 20.0208 0 19.55 0 19V9C0 8.45 0.195833 7.97917 0.5875 7.5875C0.979167 7.19583 1.45 7 2 7H3V5C3 3.61667 3.4875 2.4375 4.4625 1.4625C5.4375 0.4875 6.61667 0 8 0C9.38333 0 10.5625 0.4875 11.5375 1.4625C12.5125 2.4375 13 3.61667 13 5V7H14C14.55 7 15.0208 7.19583 15.4125 7.5875C15.8042 7.97917 16 8.45 16 9V19C16 19.55 15.8042 20.0208 15.4125 20.4125C15.0208 20.8042 14.55 21 14 21H2ZM2 19H14V9H2V19ZM8 16C8.55 16 9.02083 15.8042 9.4125 15.4125C9.80417 15.0208 10 14.55 10 14C10 13.45 9.80417 12.9792 9.4125 12.5875C9.02083 12.1958 8.55 12 8 12C7.45 12 6.97917 12.1958 6.5875 12.5875C6.19583 12.9792 6 13.45 6 14C6 14.55 6.19583 15.0208 6.5875 15.4125C6.97917 15.8042 7.45 16 8 16ZM5 7H11V5C11 4.16667 10.7083 3.45833 10.125 2.875C9.54167 2.29167 8.83333 2 8 2C7.16667 2 6.45833 2.29167 5.875 2.875C5.29167 3.45833 5 4.16667 5 5V7ZM2 19V9V19Z" fill="#867467"/>
+              </svg>
+            </div>
+          </div>
+          <div data-layer="Terms" class="Terms" style="align-self: stretch; padding-top: 7px; padding-bottom: 8px; padding-left: 200.25px; justify-content: flex-start; align-items: center; gap: 12px; display: inline-flex">
+            <div data-layer="Paragraph" class="Paragraph" style="width: 386px; padding-bottom: 0.59px; justify-content: flex-end; align-items: flex-start; display: flex">
+              <div data-layer="الخاصة بـ رؤوف" style="width: 103px; text-align: center; justify-content: center; display: flex; flex-direction: column; color: #534439; font-size: 16px; font-family: Manrope; font-weight: 400; line-height: 25.60px; word-wrap: break-word"> الخاصة بـ رؤوف</div>
+              <div data-layer="سياسة الخصوصية" style="text-align: right; justify-content: center; display: flex; flex-direction: column; color: #8E4E08; font-size: 16px; font-family: Inter; font-weight: 400; line-height: 25.60px; word-wrap: break-word">سياسة الخصوصية</div>
+              <div data-layer="و" style="text-align: right; justify-content: center; display: flex; flex-direction: column; color: #534439; font-size: 16px; font-family: Inter; font-weight: 400; line-height: 25.60px; word-wrap: break-word"> و </div>
+              <div data-layer="الشروط والأحكام" style="text-align: right; justify-content: center; display: flex; flex-direction: column; color: #8E4E08; font-size: 16px; font-family: Inter; font-weight: 400; line-height: 25.60px; word-wrap: break-word">الشروط والأحكام</div>
+              <div data-layer="أوافق على" style="text-align: right; justify-content: center; display: flex; flex-direction: column; color: #534439; font-size: 16px; font-family: Inter; font-weight: 400; line-height: 25.60px; word-wrap: break-word">أوافق على </div>
+            </div>
+            <div data-svg-wrapper data-layer="Input:margin" class="InputMargin">
+              <svg width="20" height="24" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0.5" y="4.5" width="19" height="19" rx="3.5" fill="white" stroke="#D8C2B3"/>
+              </svg>
+            </div>
+          </div>
+          <div data-layer="Button - Submit" class="ButtonSubmit" style="align-self: stretch; padding-top: 16px; padding-bottom: 16px; background: #E6954E; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.05); border-radius: 8px; justify-content: center; align-items: center; display: inline-flex">
+            <div data-layer="إنشاء الحساب" style="text-align: center; justify-content: center; display: flex; flex-direction: column; color: white; font-size: 24px; font-family: Inter; font-weight: 400; line-height: 33.60px; word-wrap: break-word">إنشاء الحساب</div>
+          </div>
+          <div data-layer="Paragraph" class="Paragraph" style="align-self: stretch; height: 49.59px; position: relative">
+            <div data-layer="لديك حساب بالفعل؟" style="left: 286.33px; top: 23px; position: absolute; text-align: center; justify-content: center; display: flex; flex-direction: column; color: #534439; font-size: 16px; font-family: Inter; font-weight: 400; line-height: 25.60px; word-wrap: break-word">لديك حساب بالفعل؟ </div>
+            <div data-layer="تسجيل الدخول" style="width: 257px; left: 185px; top: 23.02px; position: absolute; justify-content: center; display: flex; flex-direction: column; color: #8E4E08; font-size: 16px; font-family: Inter; font-weight: 400; line-height: 25.60px; word-wrap: break-word">تسجيل الدخول</div>
+          </div>
+        </div>
+        <div data-layer="image clip" class="ImageClip" style="width: 302px; height: 48px; padding-top: 12px; padding-bottom: 12px; padding-left: 260px; padding-right: 9px; left: 45px; top: 197px; position: absolute; overflow: hidden; flex-direction: column; justify-content: center; align-items: flex-start; display: flex">
+          <div data-svg-wrapper data-layer="image" class="Image" style="position: relative">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7.19995 9.6001L12 14.4001L16.8 9.6001" stroke="#6B7280" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div data-layer="Footer" class="Footer" style="width: 1440px; height: 164.60px; padding-top: 48px; padding-bottom: 48px; left: 0px; top: 1065.94px; position: absolute; background: #F1E6DF; border-top: 1px #D8C2B3 solid"></div>
+  <div data-layer="Footer" class="Footer" style="width: 1440px; height: 164.60px; padding-top: 48px; padding-bottom: 48px; left: 0px; top: 1065.94px; position: absolute; background: #F1E6DF; border-top: 1px #D8C2B3 solid"></div>
+  <div data-layer="Header - TopAppBar" class="HeaderTopappbar" style="width: 1440px; left: 0px; top: 0px; position: absolute; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.05); flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
+    <div data-layer="Container" class="Container" style="width: 100%; max-width: 1280px; padding-left: 40px; padding-right: 40px; padding-top: 16px; padding-bottom: 16px; justify-content: space-between; align-items: center; display: inline-flex">
+      <div data-layer="Container" class="Container" style="width: 32px; height: 42px"></div>
+    </div>
+  </div>
+  <div data-layer="Header - TopAppBar" class="HeaderTopappbar" style="width: 1440px; left: 0px; top: 0px; position: absolute; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.05); flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
+    <div data-layer="Container" class="Container" style="width: 100%; max-width: 1280px; padding-left: 40px; padding-right: 40px; padding-top: 16px; padding-bottom: 16px; justify-content: space-between; align-items: center; display: inline-flex">
+      <div data-layer="Container" class="Container" style="width: 32px; height: 42px"></div>
+    </div>
+  </div>
+  <div data-layer="Header - TopAppBar" class="HeaderTopappbar" style="width: 1440px; left: 0px; top: 0px; position: absolute; background: white; box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.05); flex-direction: column; justify-content: flex-start; align-items: flex-start; display: inline-flex">
+    <div data-layer="Container" class="Container" style="width: 100%; max-width: 1280px; padding-left: 40px; padding-right: 40px; padding-top: 16px; padding-bottom: 16px; justify-content: space-between; align-items: center; display: inline-flex">
+      <div data-layer="Container" class="Container" style="width: 32px; height: 42px"></div>
+    </div>
+  </div>
+</div></body></html>
